@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merhamet | Kalpten Gelen İyilik</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --text: #2f2a26;
+      --muted: #6f6258;
+      --accent: #c96f4a;
+      --accent-dark: #a95434;
+      --accent-soft: #f3d9c9;
+      --card: #ffffff;
+      --border: #eadfd6;
+      --shadow: 0 10px 30px rgba(80, 50, 30, 0.08);
+      --radius: 18px;
+    }
+
+- {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 250, 245, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--accent-dark);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.3rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(243, 217, 201, 0.75), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(255, 228, 210, 0.7), transparent 28%),
+        linear-gradient(180deg, #fffaf5 0%, #fff4ea 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 60ch;
+      margin: 0 0 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(201, 111, 74, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--accent-dark);
+      border-color: var(--border);
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: var(--accent-soft);
+      border-radius: 50%;
+      top: -60px;
+      right: -60px;
+      opacity: 0.7;
+    }
+
+    .hero-card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      position: relative;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0.85rem;
+      position: relative;
+    }
+
+    .hero-card li {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      color: var(--muted);
+    }
+
+    .hero-card li span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.6rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 6px 18px rgba(80, 50, 30, 0.04);
+    }
+
+    .card .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border-radius: 14px;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Quote */
+    .quote-section {
+      background: #fff3e9;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quote-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .quote-text {
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+      line-height: 1.45;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.8rem;
+    }
+
+    .quote-author {
+      color: var(--muted);
+      font-weight: 600;
+      margin: 0 0 1.4rem;
+    }
+
+    /* Practices */
+    .practice-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .practice-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .practice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fffdfb;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .practice-item:hover {
+      background: #fff6ef;
+      border-color: var(--accent-soft);
+    }
+
+    .practice-item input {
+      margin-top: 0.25rem;
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .practice-item.done {
+      background: #fdf0e7;
+      border-color: var(--accent-soft);
+    }
+
+    .practice-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 10px;
+      background: #f1e5dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #e59a73);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Manifesto */
+    .manifesto {
+      background: linear-gradient(135deg, #2f2a26 0%, #4a382e 100%);
+      color: #fff;
+    }
+
+    .manifesto .section-head p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .manifesto-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+    }
+
+    .manifesto-item strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #ffd9c5;
+    }
+
+    .manifesto-item p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      background: #fff7f1;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .cards,
+      .manifesto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 4%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        box-shadow: 0 12px 25px rgba(80, 50, 30, 0.08);
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: inline-block;
+      }
+
+      .site-header .header-inner {
+        position: relative;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 3.2rem 0 3rem;
+      }
+
+      section {
+        padding: 3.2rem 0;
+      }
+
+      .hero-card,
+      .quote-box,
+      .practice-box {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#anasayfa" class="logo">🕊️ Merhamet</a>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Menüyü aç"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#nedir">Nedir?</a>
+        <a href="#sozler">Sözler</a>
+        <a href="#pratikler">Pratikler</a>
+        <a href="#manifesto">Manifesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="anasayfa">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">💛 Kalpten gelen iyilik</div>
+          <h1>Merhamet, gücün en zarif hâlidir.</h1>
+          <p>
+            Merhamet; karşımızdakini anlamaya çalışmak, kırmadan konuşmak ve
+            iyiliği yalnızca bir duygu olarak değil, bir davranış olarak
+            yaşamaktır. Bu site, merhameti günlük hayatın içine taşımak için
+            küçük bir hatırlatıcıdır.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pratikler">Günlük Pratiklere Başla</a>
+            <a class="btn btn-outline" href="#nedir">Merhamet Nedir?</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Bugünün küçük hatırlatmaları</h2>
+          <ul>
+            <li><span>01</span> Dinlerken sözünü kesmeden dinle.</li>
+            <li><span>02</span> Bir hatayı yargılamadan önce nedenini sor.</li>
+            <li><span>03</span> Kendine karşı da nazik ol.</li>
+            <li><span>04</span> Küçük bir iyilik, büyük bir etki bırakabilir.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Nedir -->
+    <section id="nedir">
+      <div class="container">
+        <div class="section-head">
+          <h2>Merhamet nedir?</h2>
+          <p>
+            Merhamet, acıma duygusunun ötesinde; anlama, koruma ve iyileştirme
+            isteğidir. Hem başkalarına hem de kendimize karşı geliştirdiğimiz
+            şefkatli bir duruştur.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon">👂</div>
+            <h3>Dinlemek</h3>
+            <p>
+              Merhamet çoğu zaman bir çözüm sunmadan önce karşımızdakini
+              gerçekten duymakla başlar.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🤝</div>
+            <h3>Anlamak</h3>
+            <p>
+              Yargılamadan önce “Onun yerinde olsam ne hissederdim?” diye
+              sorabilmektir.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🌱</div>
+            <h3>İyileştirmek</h3>
+            <p>
+              Küçük bir nazik söz, bir teşekkür ya da sabırlı bir tavır, bir
+              insanın gününü değiştirebilir.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sözler -->
+    <section class="quote-section" id="sozler">
+      <div class="container">
+        <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+          <h2>Merhamet sözleri</h2>
+          <p>Her yenilemede yeni bir hatırlatma gelir.</p>
+        </div>
+
+        <div class="quote-box">
+          <p class="quote-text" id="quoteText">
+            “Merhamet, karşımızdakini değiştirmeye çalışmadan önce onu
+            anlamaya başlamaktır.”
+          </p>
+          <p class="quote-author" id="quoteAuthor">— Anonim</p>
+          <button class="btn btn-primary" id="newQuoteBtn">Yeni Söz Göster</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pratikler -->
+    <section id="pratikler">
+      <div class="container">
+        <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+          <h2>Günlük merhamet pratikleri</h2>
+          <p>
+            Bugün yapabileceğin küçük adımları işaretle. Seçimlerin tarayıcında
+            saklanır.
+          </p>
+        </div>
+
+        <div class="practice-box">
+          <div class="practice-list" id="practiceList">
+            <label class="practice-item">
+              <input type="checkbox" data-id="p1" />
+              <span>Birine içten bir teşekkür et.</span>
+            </label>
+
+            <label class="practice-item">
+              <input type="checkbox" data-id="p2" />
+              <span>Bir konuşmayı sözünü kesmeden dinle.</span>
+            </label>
+
+            <label class="practice-item">
+              <input type="checkbox" data-id="p3" />
+              <span>Bir hata karşısında önce anlamaya çalış.</span>
+            </label>
+
+            <label class="practice-item">
+              <input type="checkbox" data-id="p4" />
+              <span>Kendine karşı nazik bir cümle söyle.</span>
+            </label>
+
+            <label class="practice-item">
+              <input type="checkbox" data-id="p5" />
+              <span>Bir ihtiyaç sahibine küçük bir destek ver.</span>
+            </label>
+
+            <label class="practice-item">
+              <input type="checkbox" data-id="p6" />
+              <span>Öfkelenmeden önce derin bir nefes al.</span>
+            </label>
+          </div>
+
+          <div class="progress-wrap">
+            <span id="progressText">0/6 tamamlandı</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto -->
+    <section class="manifesto" id="manifesto">
+      <div class="container">
+        <div class="section-head">
+          <h2>Merhamet manifestosu</h2>
+          <p>
+            Merhameti bir slogan değil, günlük hayatta tekrar edilen küçük
+            seçimler olarak görüyoruz.
+          </p>
+        </div>
+
+        <div class="manifesto-grid">
+          <div class="manifesto-item">
+            <strong>Önce anlamaya çalışırım.</strong>
+            <p>Karşımdakinin hikâyesini bilmeden yargılamam.</p>
+          </div>
+
+          <div class="manifesto-item">
+            <strong>Kırmadan konuşurum.</strong>
+            <p>Haklı olmak kadar, karşımdakini incitmemek de önemlidir.</p>
+          </div>
+
+          <div class="manifesto-item">
+            <strong>Kendime de merhamet ederim.</strong>
+            <p>Hatalarımı öğrenme alanı olarak görür, kendimi suçlamam.</p>
+          </div>
+
+          <div class="manifesto-item">
+            <strong>Küçük iyilikleri küçümsemem.</strong>
+            <p>Bir selam, bir teşekkür ya da bir gülümseme değerlidir.</p>
+          </div>
+
+          <div class="manifesto-item">
+            <strong>Sabrı seçerim.</strong>
+            <p>Öfke anında susmayı ve nefes almayı hatırlarım.</p>
+          </div>
+
+          <div class="manifesto-item">
+            <strong>İyiliği yayarım.</strong>
+            <p>Merhameti yalnızca hissetmem, davranışa dönüştürürüm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>🕊️ Merhamet — Kalpten gelen iyilik.</span>
+      <span>Küçük bir iyilik, büyük bir fark.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobil menü
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Menü linkine tıklanınca mobil menüyü kapat
+    document.querySelectorAll(".nav a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Merhamet sözleri
+    const quotes = [
+      {
+        text: "“Merhamet, karşımızdakini değiştirmeye çalışmadan önce onu anlamaya başlamaktır.”",
+        author: "Anonim"
+      },
+      {
+        text: "“Güçlü olmak, kırmamak için kendini tutabilmektir.”",
+        author: "Anonim"
+      },
+      {
+        text: "“Bir insanın yükünü hafifletmek, dünyanın yükünü biraz olsun hafifletmektir.”",
+        author: "Anonim"
+      },
+      {
+        text: "“Merhamet, sessizce yapılan iyiliğin en güzel adıdır.”",
+        author: "Anonim"
+      },
+      {
+        text: "“Kendine merhamet etmeyen, başkasına da gerçek anlamda merhamet edemez.”",
+        author: "Anonim"
+      }
+    ];
+
+    const quoteText = document.getElementById("quoteText");
+    const quoteAuthor = document.getElementById("quoteAuthor");
+    const newQuoteBtn = document.getElementById("newQuoteBtn");
+
+    function showRandomQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      const quote = quotes[randomIndex];
+      quoteText.textContent = quote.text;
+      quoteAuthor.textContent = "— " + quote.author;
+    }
+
+    newQuoteBtn.addEventListener("click", showRandomQuote);
+
+    // Günlük pratikler + localStorage
+    const checkboxes = document.querySelectorAll("#practiceList input[type='checkbox']");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const STORAGE_KEY = "merhamet-pratikleri";
+
+    function loadPractices() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        checkboxes.forEach((checkbox) => {
+          const id = checkbox.dataset.id;
+          checkbox.checked = Boolean(saved[id]);
+          checkbox.closest(".practice-item").classList.toggle("done", checkbox.checked);
+        });
+      } catch (error) {
+        console.warn("Kayıtlı pratikler okunamadı.");
+      }
+      updateProgress();
+    }
+
+    function savePractices() {
+      const data = {};
+      checkboxes.forEach((checkbox) => {
+        data[checkbox.dataset.id] = checkbox.checked;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (error) {
+        console.warn("Pratikler kaydedilemedi.");
+      }
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const completed = Array.from(checkboxes).filter((cb) => cb.checked).length;
+      progressText.textContent = `${completed}/${total} tamamlandı`;
+      progressFill.style.width = `${(completed / total) * 100}%`;
+    }
+
+    checkboxes.forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        checkbox.closest(".practice-item").classList.toggle("done", checkbox.checked);
+        savePractices();
+        updateProgress();
+      });
+    });
+
+    loadPractices();
+  </script>
+</body>
+</html>
